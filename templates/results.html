@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Research Results</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <h1>Results for "{{ topic }}"</h1>
+        <a href="/" class="back-btn">⬅ Back</a>
+    </div>
+
+    <!-- 📊 Research Trend Graph -->
+    
+
+    <div class="results-container">
+
+        {% if results|length == 0 %}
+            <p class="no-results">No research papers found. Try another topic.</p>
+        {% endif %}
+
+        {% for r in results %}
+        <div class="card">
+
+            <h2 class="paper-title">{{ r.title }}</h2>
+
+            <div class="summary-section">
+                <p><b>📌 Introduction:</b><br>{{ r.summary.intro }}</p>
+                <p><b>⚙ Methodology:</b><br>{{ r.summary.methodology }}</p>
+                <p><b>🏁 Conclusion:</b><br>{{ r.summary.conclusion }}</p>
+            </div>
+
+            <p class="datasets"><b>📊 Datasets Mentioned:</b> {{ r.datasets }}</p>
+
+            <!-- 🔊 Unique Audio -->
+            {% if r.audio %}
+            <div class="audio-section">
+                <b>🔊 Listen to Summary:</b><br>
+                <audio controls>
+                    <source src="/{{ r.audio }}" type="audio/mpeg">
+                    Your browser does not support audio.
+                </audio>
+            </div>
+            {% endif %}
+
+            <div class="action-buttons">
+
+                <!-- 📥 Paper PDF -->
+                {% if r.link and r.link != "#" %}
+                <a href="{{ r.link }}" target="_blank" class="pdf-btn">📥 Download Paper PDF</a>
+                {% endif %}
+
+                
+
+                
+
+            </div>
+
+        </div>
+        {% endfor %}
+         <!-- 📊 Research Trend Graph at Bottom -->
+{% if trend_graph %}
+<div style="text-align:center; margin: 40px 0;">
+    <h2 style="color:white;">📈 Overall Research Trend for "{{ topic }}"</h2>
+    <img src="/{{ trend_graph }}" style="width:60%; border-radius:10px;">
+</div>
+{% endif %}
+
+    </div>
+
+</body>
+</html>
